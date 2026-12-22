@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP Cybersécurité</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+    h1 { color: #55b7ff; }
+    button {
+      padding: 14px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #1685df;
+      color: white;
+      font-size: 16px;
+    }
+    video {
+      width: 100%;
+      max-width: 400px;
+      margin-top: 20px;
+      border-radius: 12px;
+      background: black;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>TP Cybersécurité</h1>
+  <h2>Démonstration caméra Android</h2>
+
+  <p>
+    Cette expérience démontre le fonctionnement
+    des autorisations de la caméra.
+  </p>
+
+  <button id="start">Autoriser la caméra</button>
+  <button id="stop">Arrêter la caméra</button>
+
+  <p id="status">Caméra inactive.</p>
+
+  <video id="camera" autoplay playsinline muted></video>
+
+  <script>
+    const video = document.getElementById("camera");
+    const status = document.getElementById("status");
+    let stream = null;
+
+    document.getElementById("start").onclick = async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false
+        });
+
+        video.srcObject = stream;
+        status.textContent = "Caméra autorisée et active.";
+      } catch (error) {
+        status.textContent =
+          "Accès refusé ou caméra indisponible.";
+      }
+    };
+
+    document.getElementById("stop").onclick = () => {
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        video.srcObject = null;
+        stream = null;
+      }
+      status.textContent = "Caméra arrêtée.";
+    };
+  </script>
+
+</body>
+</html>
